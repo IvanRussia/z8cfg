@@ -12,10 +12,10 @@ This is an independent hobby project. It is not affiliated with or endorsed by N
 | Path | Contents |
 |---|---|
 | `settings/NCSET012.BIN` | A ready-to-load Z8 configuration: four banks (Kids, Product Tripod, Product Handheld, General) |
-| `settings/Nikon Z8 cheat sheet.pdf` | Two-page printable guide to that configuration |
+| `settings/Nikon-Z8-cheat-sheet.pdf` | Two-page printable guide to that configuration (Letter; `-A4` for A4) |
 | `z8cfg/` | The Python package and command-line tool |
 | `docs/format.md` | Notes on the file format (currently in Russian) |
-| `tests/` | Test suite; tests that need sample files skip when the files are absent |
+| `tests/` | Test suite; tests that need the original sample files skip when those are absent |
 
 ## Loading the settings file
 
