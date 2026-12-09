@@ -1,0 +1,24 @@
+[
+   {
+      "Condition" : "$$self{FirmwareVersion} and $$self{FirmwareVersion} lt \"02.00\"",
+      "Format" : "int32u",
+      "Notes" : "Firmware versions 1.00 and 1.10",
+      "SubDirectory" : {
+         "Start" : "$dirStart + $val",
+         "TagTable" : "Image::ExifTool::Nikon::MenuSettingsZ8v1"
+      },
+      "name" : "MenuSettingsOffsetZ8v1",
+      "offset" : 16
+   },
+   {
+      "Condition" : "$$self{FirmwareVersion} and $$self{FirmwareVersion} ge \"02.00\"",
+      "Format" : "int32u",
+      "Notes" : "Firmware version 2.00 and 2.10",
+      "SubDirectory" : {
+         "Start" : "$dirStart + $val",
+         "TagTable" : "Image::ExifTool::Nikon::MenuSettingsZ8v2"
+      },
+      "name" : "MenuSettingsOffsetZ8v2",
+      "offset" : 16
+   }
+]

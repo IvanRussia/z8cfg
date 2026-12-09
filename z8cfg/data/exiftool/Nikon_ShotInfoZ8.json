@@ -1,0 +1,65 @@
+[
+   {
+      "Format" : "string[4]",
+      "name" : "ShotInfoVersion",
+      "offset" : 0
+   },
+   {
+      "Format" : "string[8]",
+      "name" : "FirmwareVersion",
+      "offset" : 4
+   },
+   {
+      "Format" : "string[8]",
+      "name" : "FirmwareVersion2",
+      "offset" : 14
+   },
+   {
+      "Format" : "string[8]",
+      "name" : "FirmwareVersion3",
+      "offset" : 24
+   },
+   {
+      "Format" : "int32u",
+      "name" : "NumberOffsets",
+      "offset" : 36
+   },
+   {
+      "Format" : "int32u",
+      "SubDirectory" : {
+         "Start" : "$val",
+         "TagTable" : "Image::ExifTool::Nikon::SeqInfoZ9"
+      },
+      "name" : "SequenceOffset",
+      "offset" : 48
+   },
+   {
+      "Condition" : "$$self{FirmwareVersion} and $$self{FirmwareVersion} ge \"02.00\"",
+      "Format" : "int32u",
+      "SubDirectory" : {
+         "Start" : "$val",
+         "TagTable" : "Image::ExifTool::Nikon::AutoCaptureInfo"
+      },
+      "name" : "AutoCaptureOffset",
+      "offset" : 128
+   },
+   {
+      "Condition" : "$$self{ShutterMode} and $$self{ShutterMode} ne 96",
+      "Format" : "int32u",
+      "SubDirectory" : {
+         "Start" : "$val",
+         "TagTable" : "Image::ExifTool::Nikon::OrientationInfo"
+      },
+      "name" : "OrientOffset",
+      "offset" : 132
+   },
+   {
+      "Format" : "int32u",
+      "SubDirectory" : {
+         "Start" : "$val",
+         "TagTable" : "Image::ExifTool::Nikon::MenuInfoZ8"
+      },
+      "name" : "MenuOffset",
+      "offset" : 140
+   }
+]

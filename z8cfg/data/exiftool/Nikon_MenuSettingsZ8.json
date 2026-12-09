@@ -1,0 +1,770 @@
+[
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "CH",
+         "2" : "CH*",
+         "3" : "C30",
+         "4" : "C120",
+         "5" : "C60",
+         "6" : "C15"
+      },
+      "name" : "HighFrameRate",
+      "offset" : 72
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "On",
+         "2" : "On (Series)"
+      },
+      "name" : "MultipleExposureMode",
+      "offset" : 152
+   },
+   {
+      "Condition" : "$$self{MultipleExposureMode} != 0",
+      "name" : "MultiExposureShots",
+      "offset" : 154
+   },
+   {
+      "Condition" : "$$self{ShutterMode} and $$self{ShutterMode} ne 96 and $$self{IntervalShooting} > 0",
+      "Format" : "int32u",
+      "name" : "IntervalDurationHours",
+      "offset" : 184
+   },
+   {
+      "Condition" : "$$self{ShutterMode} and $$self{ShutterMode} ne 96 and $$self{IntervalShooting} > 0",
+      "Format" : "int32u",
+      "name" : "IntervalDurationMinutes",
+      "offset" : 188
+   },
+   {
+      "Condition" : "$$self{ShutterMode} and $$self{ShutterMode} ne 96 and $$self{IntervalShooting} > 0",
+      "Format" : "int32u",
+      "name" : "IntervalDurationSeconds",
+      "offset" : 192
+   },
+   {
+      "Condition" : "$$self{ShutterMode} and $$self{ShutterMode} ne 96 and $$self{IntervalShooting} > 0",
+      "Format" : "int32u",
+      "name" : "Intervals",
+      "offset" : 200
+   },
+   {
+      "Condition" : "$$self{ShutterMode} and $$self{ShutterMode} ne 96 and $$self{IntervalShooting} > 0",
+      "Format" : "int32u",
+      "name" : "ShotsPerInterval",
+      "offset" : 204
+   },
+   {
+      "Condition" : "$$self{ShutterMode} and $$self{ShutterMode} ne 96 and $$self{IntervalShooting} > 0",
+      "Format" : "int8u",
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "On"
+      },
+      "name" : "IntervalExposureSmoothing",
+      "offset" : 208
+   },
+   {
+      "Condition" : "$$self{ShutterMode} and $$self{ShutterMode} ne 96 and $$self{IntervalShooting} > 0",
+      "Format" : "int8u",
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "On"
+      },
+      "name" : "IntervalPriority",
+      "offset" : 210
+   },
+   {
+      "Condition" : "$$self{ShutterMode} and $$self{ShutterMode} ne 96 and $$self{FocusShiftShooting} > 0",
+      "name" : "FocusShiftNumberShots",
+      "offset" : 244
+   },
+   {
+      "Condition" : "$$self{ShutterMode} and $$self{ShutterMode} ne 96 and $$self{FocusShiftShooting} > 0",
+      "name" : "FocusShiftStepWidth",
+      "offset" : 248
+   },
+   {
+      "Condition" : "$$self{ShutterMode} and $$self{ShutterMode} ne 96 and $$self{FocusShiftShooting} > 0",
+      "PrintConv" : "$val == 1? \"1 Second\" : sprintf(\"%.0f Seconds\",$val)",
+      "name" : "FocusShiftInterval",
+      "offset" : 252
+   },
+   {
+      "Condition" : "$$self{ShutterMode} and $$self{ShutterMode} ne 96 and $$self{FocusShiftShooting} > 0",
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "On"
+      },
+      "name" : "FocusShiftExposureLock",
+      "offset" : 256
+   },
+   {
+      "PrintConv" : {
+         "0" : "A",
+         "1" : "B",
+         "2" : "C",
+         "3" : "D"
+      },
+      "name" : "PhotoShootingMenuBank",
+      "offset" : 286
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "On"
+      },
+      "name" : "ExtendedMenuBanks",
+      "offset" : 288
+   },
+   {
+      "PrintConv" : {
+         "0" : "FX",
+         "1" : "DX",
+         "4" : "16:9",
+         "8" : "1:1"
+      },
+      "name" : "PhotoShootingMenuBankImageArea",
+      "offset" : 324
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "On"
+      },
+      "name" : "AutoISO",
+      "offset" : 338
+   },
+   {
+      "Format" : "int16u",
+      "PrintConv" : {
+         "0" : "ISO 64",
+         "1" : "ISO 80",
+         "10" : "ISO 640",
+         "11" : "ISO 800",
+         "12" : "ISO 1000",
+         "13" : "ISO 1250",
+         "14" : "ISO 1600",
+         "15" : "ISO 2000",
+         "16" : "ISO 2500",
+         "17" : "ISO 3200",
+         "18" : "ISO 4000",
+         "19" : "ISO 5000",
+         "2" : "ISO 100",
+         "20" : "ISO 6400",
+         "21" : "ISO 8000",
+         "22" : "ISO 10000",
+         "23" : "ISO 12800",
+         "24" : "ISO 16000",
+         "25" : "ISO 20000",
+         "26" : "ISO 25600",
+         "27" : "ISO Hi 0.3",
+         "28" : "ISO Hi 0.7",
+         "29" : "ISO Hi 1.0",
+         "3" : "ISO 125",
+         "32" : "ISO Hi 2.0",
+         "4" : "ISO 160",
+         "5" : "ISO 200",
+         "6" : "ISO 250",
+         "7" : "ISO 320",
+         "8" : "ISO 400",
+         "9" : "ISO 500"
+      },
+      "ValueConv" : "($val-104)/8",
+      "name" : "ISOAutoHiLimit",
+      "offset" : 340
+   },
+   {
+      "Format" : "int16u",
+      "PrintConv" : {
+         "0" : "ISO 64",
+         "1" : "ISO 80",
+         "10" : "ISO 640",
+         "11" : "ISO 800",
+         "12" : "ISO 1000",
+         "13" : "ISO 1250",
+         "14" : "ISO 1600",
+         "15" : "ISO 2000",
+         "16" : "ISO 2500",
+         "17" : "ISO 3200",
+         "18" : "ISO 4000",
+         "19" : "ISO 5000",
+         "2" : "ISO 100",
+         "20" : "ISO 6400",
+         "21" : "ISO 8000",
+         "22" : "ISO 10000",
+         "23" : "ISO 12800",
+         "24" : "ISO 16000",
+         "25" : "ISO 20000",
+         "26" : "ISO 25600",
+         "27" : "ISO Hi 0.3",
+         "28" : "ISO Hi 0.7",
+         "29" : "ISO Hi 1.0",
+         "3" : "ISO 125",
+         "32" : "ISO Hi 2.0",
+         "4" : "ISO 160",
+         "5" : "ISO 200",
+         "6" : "ISO 250",
+         "7" : "ISO 320",
+         "8" : "ISO 400",
+         "9" : "ISO 500"
+      },
+      "ValueConv" : "($val-104)/8",
+      "name" : "ISOAutoFlashLimit",
+      "offset" : 342
+   },
+   {
+      "Format" : "int16s",
+      "PrintConv" : {
+         "-12" : "15 s",
+         "-15" : "Auto",
+         "-3" : "2 s",
+         "-6" : "4 s",
+         "-9" : "8 s",
+         "0" : "1 s",
+         "1" : "1/1.3 s",
+         "10" : "1/10 s",
+         "11" : "1/13 s",
+         "12" : "1/15 s",
+         "13" : "1/20 s",
+         "14" : "1/25 s",
+         "15" : "1/30 s",
+         "16" : "1/40 s",
+         "17" : "1/50 s",
+         "18" : "1/60 s",
+         "19" : "1/80 s",
+         "2" : "1/1.6 s",
+         "20" : "1/100 s",
+         "21" : "1/120 s",
+         "22" : "1/160 s",
+         "23" : "1/200 s",
+         "24" : "1/250 s",
+         "25" : "1/320 s",
+         "26" : "1/400 s",
+         "27" : "1/500 s",
+         "28" : "1/640 s",
+         "29" : "1/800 s",
+         "3" : "1/2 s",
+         "30" : "1/1000 s",
+         "31" : "1/1250 s",
+         "32" : "1/1600 s",
+         "33" : "1/2000 s",
+         "34" : "1/2500 s",
+         "35" : "1/3200 s",
+         "36" : "1/4000 s",
+         "37" : "1/5000 s",
+         "37.5" : "1/6000 s",
+         "38" : "1/6400 s",
+         "39" : "1/8000 s",
+         "4" : "1/2.5 s",
+         "40" : "1/10000 s",
+         "40.5" : "1/12000 s",
+         "41" : "1/13000 s",
+         "42" : "1/16000 s",
+         "5" : "1/3 s",
+         "6" : "1/4 s",
+         "7" : "1/5 s",
+         "8" : "1/6 s",
+         "9" : "1/8 s"
+      },
+      "ValueConv" : "$val / 8",
+      "name" : "ISOAutoShutterTime",
+      "offset" : 350
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "Low",
+         "2" : "Normal",
+         "3" : "High"
+      },
+      "name" : "MovieVignetteControl",
+      "offset" : 432
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "On"
+      },
+      "name" : "DiffractionCompensation",
+      "offset" : 434
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "On"
+      },
+      "name" : "FlickerReductionShooting",
+      "offset" : 436
+   },
+   {
+      "PrintConv" : {
+         "0" : "TTL",
+         "1" : "Auto External Flash",
+         "2" : "GN (distance priority)",
+         "3" : "Manual",
+         "4" : "Repeating Flash"
+      },
+      "name" : "FlashControlMode",
+      "offset" : 440
+   },
+   {
+      "PrintConv" : {
+         "0" : "Pinpoint",
+         "1" : "Single",
+         "11" : "Subject Tracking",
+         "12" : "Wide (C1)",
+         "13" : "Wide (C2)",
+         "2" : "Dynamic",
+         "3" : "Wide (S)",
+         "4" : "Wide (L)",
+         "5" : "3D",
+         "6" : "Auto"
+      },
+      "name" : "AFAreaMode",
+      "offset" : 548
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "Normal",
+         "2" : "Sport"
+      },
+      "name" : "VRMode",
+      "offset" : 550
+   },
+   {
+      "PrintConv" : {
+         "0" : "AE/Flash",
+         "1" : "AE",
+         "2" : "Flash",
+         "3" : "White Balance",
+         "4" : "Active-D Lighting"
+      },
+      "name" : "BracketSet",
+      "offset" : 554
+   },
+   {
+      "Condition" : "$$self{BracketSet} < 3",
+      "Notes" : "AE and/or Flash Bracketing",
+      "PrintConv" : {
+         "0" : "Disabled",
+         "2" : "2F",
+         "3" : "3F",
+         "4" : "4F",
+         "5" : "5F",
+         "7" : "7F",
+         "9" : "9F"
+      },
+      "name" : "BracketProgram",
+      "offset" : 556
+   },
+   {
+      "Condition" : "$$self{BracketSet} < 3",
+      "Notes" : "AE and/or Flash Bracketing",
+      "PrintConv" : {
+         "0" : "0.3",
+         "1" : "0.5",
+         "10" : "2.5",
+         "11" : "2.7",
+         "2" : "0.7",
+         "3" : "1.0",
+         "4" : "2.0",
+         "5" : "3.0",
+         "6" : "1.3",
+         "7" : "1.5",
+         "8" : "1.7",
+         "9" : "2.3"
+      },
+      "name" : "BracketIncrement",
+      "offset" : 558
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "On",
+         "2" : "On (Series)"
+      },
+      "name" : "HDR",
+      "offset" : 570
+   },
+   {
+      "PrintConv" : {
+         "0" : "Overflow",
+         "1" : "Backup",
+         "2" : "NEF Primary + JPG Secondary",
+         "3" : "JPG Primary + JPG Secondary"
+      },
+      "name" : "SecondarySlotFunction",
+      "offset" : 576
+   },
+   {
+      "Condition" : "$$self{HDR} ne 0",
+      "PrintConv" : {
+         "0" : "Auto",
+         "1" : "Extra High",
+         "2" : "High",
+         "3" : "Normal",
+         "4" : "Low"
+      },
+      "name" : "HDRLevel",
+      "offset" : 582
+   },
+   {
+      "PrintConv" : {
+         "0" : "Large (8256x5504)",
+         "1" : "Medium (6192x4128)",
+         "2" : "Small (4128x2752)"
+      },
+      "name" : "Slot2JpgSize",
+      "offset" : 586
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "On"
+      },
+      "name" : "DXCropAlert",
+      "offset" : 592
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "Auto",
+         "2" : "People",
+         "3" : "Animals",
+         "4" : "Vehicles",
+         "5" : "Birds",
+         "6" : "Airplanes",
+         "7" : "Faces"
+      },
+      "name" : "SubjectDetection",
+      "offset" : 594
+   },
+   {
+      "Condition" : "$$self{AFAreaMode} == 2",
+      "PrintConv" : {
+         "0" : "Small",
+         "1" : "Medium",
+         "2" : "Large"
+      },
+      "name" : "DynamicAFAreaSize",
+      "offset" : 596
+   },
+   {
+      "PrintConv" : {
+         "0" : "SDR",
+         "1" : "HLG"
+      },
+      "name" : "ToneMap",
+      "offset" : 618
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "Mode 1",
+         "2" : "Mode 2",
+         "3" : "Mode 3"
+      },
+      "name" : "PortraitImpressionBalance",
+      "offset" : 622
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "On"
+      },
+      "name" : "HighFrequencyFlickerReduction",
+      "offset" : 636
+   },
+   {
+      "Mask" : 1,
+      "PrintConv" : {
+         "0" : "FX",
+         "1" : "DX"
+      },
+      "name" : "MovieImageArea",
+      "offset" : 730
+   },
+   {
+      "PrintConv" : {
+         "1" : "H.264 8-bit (MP4)",
+         "2" : "H.265 8-bit (MOV)",
+         "3" : "H.265 10-bit (MOV)",
+         "4" : "ProRes 422 HQ 10-bit (MOV)",
+         "5" : "ProRes RAW HQ 12-bit (MOV)",
+         "6" : "NRAW 12-bit (NEV)"
+      },
+      "name" : "MovieType",
+      "offset" : 740
+   },
+   {
+      "Format" : "int16u",
+      "PrintConv" : {
+         "0" : "ISO 64",
+         "1" : "ISO 80",
+         "10" : "ISO 640",
+         "11" : "ISO 800",
+         "12" : "ISO 1000",
+         "13" : "ISO 1250",
+         "14" : "ISO 1600",
+         "15" : "ISO 2000",
+         "16" : "ISO 2500",
+         "17" : "ISO 3200",
+         "18" : "ISO 4000",
+         "19" : "ISO 5000",
+         "2" : "ISO 100",
+         "20" : "ISO 6400",
+         "21" : "ISO 8000",
+         "22" : "ISO 10000",
+         "23" : "ISO 12800",
+         "24" : "ISO 16000",
+         "25" : "ISO 20000",
+         "26" : "ISO 25600",
+         "27" : "ISO Hi 0.3",
+         "28" : "ISO Hi 0.7",
+         "29" : "ISO Hi 1.0",
+         "3" : "ISO 125",
+         "32" : "ISO Hi 2.0",
+         "4" : "ISO 160",
+         "5" : "ISO 200",
+         "6" : "ISO 250",
+         "7" : "ISO 320",
+         "8" : "ISO 400",
+         "9" : "ISO 500"
+      },
+      "ValueConv" : "($val-104)/8",
+      "name" : "MovieISOAutoHiLimit",
+      "offset" : 742
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "On"
+      },
+      "name" : "MovieISOAutoControlManualMode",
+      "offset" : 744
+   },
+   {
+      "Format" : "int16u",
+      "PrintConv" : {
+         "0" : "ISO 64",
+         "1" : "ISO 80",
+         "10" : "ISO 640",
+         "11" : "ISO 800",
+         "12" : "ISO 1000",
+         "13" : "ISO 1250",
+         "14" : "ISO 1600",
+         "15" : "ISO 2000",
+         "16" : "ISO 2500",
+         "17" : "ISO 3200",
+         "18" : "ISO 4000",
+         "19" : "ISO 5000",
+         "2" : "ISO 100",
+         "20" : "ISO 6400",
+         "21" : "ISO 8000",
+         "22" : "ISO 10000",
+         "23" : "ISO 12800",
+         "24" : "ISO 16000",
+         "25" : "ISO 20000",
+         "26" : "ISO 25600",
+         "27" : "ISO Hi 0.3",
+         "28" : "ISO Hi 0.7",
+         "29" : "ISO Hi 1.0",
+         "3" : "ISO 125",
+         "32" : "ISO Hi 2.0",
+         "4" : "ISO 160",
+         "5" : "ISO 200",
+         "6" : "ISO 250",
+         "7" : "ISO 320",
+         "8" : "ISO 400",
+         "9" : "ISO 500"
+      },
+      "ValueConv" : "($val-104)/8",
+      "name" : "MovieISOAutoManualMode",
+      "offset" : 746
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "2" : "Low",
+         "3" : "Normal",
+         "4" : "High",
+         "5" : "Extra High"
+      },
+      "name" : "MovieActiveD-Lighting",
+      "offset" : 820
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "Low",
+         "2" : "Normal",
+         "3" : "High"
+      },
+      "name" : "MovieHighISONoiseReduction",
+      "offset" : 822
+   },
+   {
+      "PrintConv" : {
+         "0" : "Auto",
+         "1" : "50Hz",
+         "2" : "60Hz"
+      },
+      "name" : "MovieFlickerReduction",
+      "offset" : 828
+   },
+   {
+      "PrintConv" : {
+         "0" : "Matrix",
+         "1" : "Center",
+         "2" : "Spot",
+         "3" : "Highlight"
+      },
+      "name" : "MovieMeteringMode",
+      "offset" : 830
+   },
+   {
+      "PrintConv" : {
+         "0" : "Manual",
+         "1" : "AF-S",
+         "2" : "AF-C",
+         "4" : "AF-F"
+      },
+      "name" : "MovieFocusMode",
+      "offset" : 832
+   },
+   {
+      "PrintConv" : {
+         "0" : "Pinpoint",
+         "1" : "Single",
+         "11" : "Subject Tracking",
+         "12" : "Wide (C1)",
+         "13" : "Wide (C2)",
+         "2" : "Dynamic",
+         "3" : "Wide (S)",
+         "4" : "Wide (L)",
+         "5" : "3D",
+         "6" : "Auto"
+      },
+      "name" : "MovieAFAreaMode",
+      "offset" : 834
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "Normal",
+         "2" : "Sport"
+      },
+      "name" : "MovieVRMode",
+      "offset" : 836
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "On"
+      },
+      "name" : "MovieElectronicVR",
+      "offset" : 840
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "Auto",
+         "2" : "Manual"
+      },
+      "name" : "MovieSoundRecording",
+      "offset" : 842
+   },
+   {
+      "name" : "MicrophoneSensitivity",
+      "offset" : 844
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "On"
+      },
+      "name" : "MicrophoneAttenuator",
+      "offset" : 846
+   },
+   {
+      "PrintConv" : {
+         "0" : "Wide Range",
+         "1" : "Vocal Range"
+      },
+      "name" : "MicrophoneFrequencyResponse",
+      "offset" : 848
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "On"
+      },
+      "name" : "WindNoiseReduction",
+      "offset" : 850
+   },
+   {
+      "PrintConv" : {
+         "1" : "1920x1080",
+         "2" : "3840x2160",
+         "3" : "7680x4320",
+         "7" : "5376x3024"
+      },
+      "name" : "MovieFrameSize",
+      "offset" : 882
+   },
+   {
+      "PrintConv" : {
+         "0" : "120p",
+         "1" : "100p",
+         "2" : "60p",
+         "3" : "50p",
+         "4" : "30p",
+         "5" : "25p",
+         "6" : "24p"
+      },
+      "name" : "MovieFrameRate",
+      "offset" : 884
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "On"
+      },
+      "name" : "MicrophoneJackPower",
+      "offset" : 886
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "On"
+      },
+      "name" : "MovieDXCropAlert",
+      "offset" : 887
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "Auto",
+         "2" : "People",
+         "3" : "Animals",
+         "4" : "Vehicles",
+         "5" : "Birds",
+         "6" : "Airplanes",
+         "7" : "Faces"
+      },
+      "name" : "MovieSubjectDetection",
+      "offset" : 888
+   },
+   {
+      "PrintConv" : {
+         "0" : "Off",
+         "1" : "On"
+      },
+      "name" : "MovieHighResZoom",
+      "offset" : 896
+   }
+]
